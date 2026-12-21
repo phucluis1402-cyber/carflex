@@ -60,6 +60,32 @@ jobs:
           grep -Fq "sileo://source/$base" index.html
           grep -Fq "zbra://sources/add/$base" index.html
           dpkg-deb -f "$file" Package Version Architecture
+          python3 - "$file" <<'PYTHON'
+          import plistlib, subprocess, sys, tarfile
+          deb = sys.argv[1]
+          bundle = 'Applications/CarFlexWorkspace.app/'
+          binary = bundle + 'CarFlexWorkspace'
+          with subprocess.Popen(['dpkg-deb', '--fsys-tarfile', deb], stdout=subprocess.PIPE) as proc:
+              with tarfile.open(fileobj=proc.stdout, mode='r|') as archive:
+                  entries = {}
+                  for member in archive:
+                      name = member.name.removeprefix('./')
+                      if member.isdir():
+                          assert name in {'', '.', 'Applications', bundle.rstrip('/')}
+                          continue
+                      assert member.isfile() and name.startswith(bundle) and name not in entries
+                      entries[name] = member.mode
+                      if name == bundle + 'Info.plist':
+                          info = plistlib.loads(archive.extractfile(member).read())
+              assert proc.wait() == 0
+          assert entries[binary] == 0o755
+          assert info['CFBundleIdentifier'] == 'local.carflex.workspace.simulator'
+          assert info['CFBundleExecutable'] == 'CarFlexWorkspace'
+          assert info['CFBundleDisplayName'] == 'CarFlex Workspace'
+          for key in ('Conflicts', 'Replaces', 'Breaks'):
+              assert not subprocess.check_output(['dpkg-deb', '-f', deb, key]).strip()
+          print('Verified application path /' + binary)
+          PYTHON
           sha256sum "$file"
           echo "Verified $base at $commit" >> "$GITHUB_STEP_SUMMARY"
           sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
