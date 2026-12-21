@@ -1,0 +1,55 @@
+name: Verify CarFlex Pages
+on:
+  push:
+    branches: [checks/pages]
+permissions: {}
+jobs:
+  verify:
+    name: HTTPS and package integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the public release over HTTPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://phucluis1402-cyber.github.io/carflex/
+          mkdir debs
+          cat > expected.sha256 <<'END'
+          e52f98e92ed0ee569244c7716dcbeb283d37c4db6e987224d0aa76c629da6de6  CydiaIcon.png
+          2e387a8beb15f5deb001827a2282bf29a72fd970b7bf5a1e8f2b487f4822e012  Packages
+          540a5cb1be0e6f0a68a2f65205f59d118df27f8d18314671f47b54f85c188318  Packages.bz2
+          908c63cf86fb3d191a9a421a2c0ad0d9dabbd4bcf42360c753be95d9ab79d7fc  Packages.gz
+          4e537757a47c9cbc2d97933df03692f0e163ff0eef3e99acafa3c5ef0b9fad83  Release
+          0e9283e8898d3fdf404cc2821ea9345434a0649e72304ea59f90dfea5daa6bab  debs/local.carflex.workspace.simulator_0.1.0~simulator1_iphoneos-arm64e.deb
+          0266128a5e2135de6834c40cecceb793d38fb3477c755f4283be445473d64584  index.html
+          END
+          verify_release() {
+            while read -r hash file; do
+              path="$file"
+              if [[ "$file" == index.html ]]; then path=""; fi
+              code=$(curl -sS --proto '=https' --max-time 20 -o "$file" -w '%{http_code}' "$base$path") || return 1
+              echo "HTTP $code $base$path"
+              [[ "$code" == 200 ]] || return 1
+              echo "$hash  $file" | sha256sum --check - || return 1
+            done < expected.sha256
+          }
+          for attempt in {1..24}; do
+            if verify_release; then break; fi
+            if [[ $attempt == 24 ]]; then exit 1; fi
+            sleep 15
+          done
+          grep -Fx 'Origin: CarFlex' Release
+          grep -Fx 'Label: CarFlex' Release
+          grep -Fx 'Architectures: iphoneos-arm64e' Release
+          gzip -dc Packages.gz | cmp - Packages
+          bzip2 -dc Packages.bz2 | cmp - Packages
+          test "$(grep -c '^Package: ' Packages)" = 1
+          file=$(awk '/^Filename: /{print $2}' Packages)
+          test "$file" = "$(echo debs/*.deb)"
+          test "$(stat -c %s "$file")" = "$(awk '/^Size: /{print $2}' Packages)"
+          awk '/^SHA256: /{print $2 "  " target}' target="$file" Packages | sha256sum --check -
+          dpkg-deb -f "$file" Package Version Architecture
+          sha256sum "$file"
+          echo "Verified $base" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
