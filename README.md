@@ -10,7 +10,9 @@ https://phucluis1402-cyber.github.io/carflex/
 
 Làm mới nguồn **CarFlex**, tìm **CarFlex Workspace** rồi chọn cài đặt. Trình mô phỏng dùng ứng dụng mẫu và tốc độ giả lập. Có thể thử giao diện trên iPhone khi chưa kết nối ô tô.
 
-Nếu gặp lỗi trùng tệp với CarFlex cũ, hãy làm mới nguồn, bỏ bản `0.1.0~simulator1` khỏi hàng đợi và chọn bản `0.1.0~simulator2` hoặc mới hơn. Giữ nguyên ứng dụng CarFlex cũ. [Chi tiết bản sửa](CHANGELOG.md).
+**0.1.0~simulator3** có năm tab và bảy ứng dụng mẫu. Thử **Mô phỏng → Chia → Bản đồ và Nhạc → Áp dụng bố cục** khi xe đỗ an toàn. Chạm tên ở đầu từng cửa sổ để đổi ứng dụng.
+
+Nếu gặp lỗi trùng tệp với CarFlex cũ, hãy làm mới nguồn, bỏ bản `0.1.0~simulator1` khỏi hàng đợi và chọn bản `0.1.0~simulator3` hoặc mới hơn. Giữ nguyên ứng dụng CarFlex cũ. [Chi tiết bản sửa](CHANGELOG.md).
 
 - [Chỉ mục gói](https://phucluis1402-cyber.github.io/carflex/Packages) · [Thông tin nguồn](https://phucluis1402-cyber.github.io/carflex/Release)
 - [Gói phân phối và trang chủ](https://github.com/phucluis1402-cyber/carflex/tree/gh-pages) · [Kiểm tra HTTPS và SHA-256](https://github.com/phucluis1402-cyber/carflex/actions/workflows/verify.yml)

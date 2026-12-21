@@ -1,5 +1,17 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator3
+
+- Năm tab tiếng Việt với thẻ kết nối mô phỏng, lối tắt, phiên gần nhất và cài đặt.
+- Chọn **Mô phỏng → Chia** để ghép hai trong bảy ứng dụng mẫu. Chọn 50/50, 60/40 hoặc 70/30, kéo vạch chia và hoán đổi hai bên.
+- Thư viện cho phép tìm kiếm, lọc nhóm, gán trái hoặc phải, xem Yêu thích và Gần đây.
+- Bản đồ, Nhạc, Video, Điều khiển và GPS đều dùng dữ liệu mẫu. Nhạc và Video mô phỏng điều khiển bằng hình vẽ và dòng thời gian. Không phát âm thanh thật.
+- Giữ nguyên đường dẫn riêng của Workspace. Đã kiểm tra nâng cấp khi có gói cũ mô phỏng bằng dpkg. Cần kiểm thử mở và xoay màn hình trên iPhone.
+
+[Tải DEB RootHide](https://phucluis1402-cyber.github.io/carflex/debs/local.carflex.workspace.simulator_0.1.0~simulator3_iphoneos-arm64e.deb) · [Bản phát hành](https://github.com/phucluis1402-cyber/carflex/commit/cb6d971a6feb7a457b2a1d6d59d8a1d1d3323908)
+
+Kích thước 126.556 byte. SHA-256 `8739438e2932b67e9cc7aa77ad3ca850c5db29b9c47e7cd0474126f534990798`.
+
 ## 0.1.0~simulator2
 
 - Đổi thư mục thành `/Applications/CarFlexWorkspace.app` và tên tệp thực thi thành `CarFlexWorkspace` để tránh xung đột với `com.carflex.adaptive 0.1.0-12`.
