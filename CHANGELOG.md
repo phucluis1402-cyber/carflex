@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator6
+
+- Sửa thứ tự khởi tạo sau báo cáo simulator5 văng khi chạm biểu tượng. Tạo tab sau khi có phiên làm việc. Kiểm tra màn hình Cài đặt trước khi thêm vào danh sách tab.
+- Nâng cấp trực tiếp từ simulator5, giữ nguyên cấu hình. Chưa xác minh trên iPhone. Nếu xuất hiện mã CF-START-01, ghi lại mã để chẩn đoán.
+- Gói RootHide 169.192 byte. SHA-256 `02cd288aecfc8a372270c40991bd53265e3e1e70e0223a3257c54243c40e55de`.
+
 ## 0.1.0~simulator5
 
 - Thay đổi hai lối vào Cài đặt và cách đọc cấu hình cũ sau báo cáo văng trên simulator4. Chưa xác nhận trên iPhone. Nâng cấp trực tiếp, giữ CarFlex cũ và hồ sơ hiện có.
