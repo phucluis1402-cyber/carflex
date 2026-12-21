@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7fa">
+<meta name="description" content="Nguồn cài đặt CarFlex Workspace cho iPhone dùng Dopamine RootHide. Thêm vào Sileo, Zebra hoặc tải trực tiếp gói DEB.">
+<title>CarFlex</title>
+<link rel="icon" href="CydiaIcon.png">
+<style>
+*{box-sizing:border-box}
+:root{color:#102a40;background:#f3f7fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5;--muted:#4d6576;--accent:#00766f;--stroke:#dce6eb}
+body{margin:0;padding:0 24px}
+header,main,footer{max-width:1000px;margin:auto}
+header,.brand,.platform,.buttons,.source,.card,.download,.intro,footer,summary{display:flex;align-items:center}
+header,footer,summary{justify-content:space-between}
+header{padding:30px 2px}
+.brand{gap:11px;font-size:21px;font-weight:740;letter-spacing:-.65px}
+img{display:block;border-radius:23%}
+.platform{gap:7px;font-size:14px;font-weight:600;color:var(--muted)}
+svg{display:block;flex:none}
+.panel{background:#fff;border:1px solid var(--stroke);border-radius:26px;box-shadow:0 7px 23px #11405b06;overflow:hidden}
+.hero{position:relative;padding:48px}
+.art{position:absolute;top:0;right:0;width:51%;height:100%;pointer-events:none}
+.copy{position:relative;max-width:52%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(48px,6.8vw,72px);letter-spacing:-.055em;line-height:1.01;font-weight:770}
+h1 span{display:block;color:var(--accent)}
+p{color:var(--muted)}
+.hero p{margin:19px 0 25px;font-size:17px;max-width:405px;line-height:1.55}
+.buttons{gap:10px;flex-wrap:wrap}
+a,button{color:inherit;cursor:pointer;font:inherit;text-decoration:none}
+.button,.download{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;font-size:15px;font-weight:650;padding:13px 18px;transition:background .15s}
+.button{background:#102a40;color:white}
+.primary{background:var(--accent)}
+.button:hover{background:#134a64}
+.primary:hover{background:#00625c}
+.source{position:relative;margin-top:25px;padding:5px 6px 5px 14px;background:#f6fafc;border:1px solid #dbe7ea;border-radius:12px;width:max-content;max-width:100%;gap:9px;color:#375568}
+.source code{font-size:13px;overflow-wrap:anywhere;user-select:all;line-height:1.4}
+button{padding:11px;background:transparent;color:var(--accent);border:none;border-radius:9px;margin-left:auto}
+button:hover,.download:hover{background:#d4f5f0}
+#status{position:absolute;bottom:-26px;left:0;font-size:13px;color:var(--accent);white-space:nowrap}
+.pack{margin-top:21px}
+.card{gap:20px;padding:29px 32px}
+.intro{gap:10px;flex-wrap:wrap}
+h2{font-size:22px;letter-spacing:-.6px;line-height:1.25}
+.tag{border-radius:8px;background:#e4f6f3;color:#006962;font:600 13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:2px 8px}
+.card p{font-size:15px;margin-top:5px}
+.download{background:#e6f6f4;color:#006962;flex:none;margin-left:auto}
+details{border-top:1px solid #e3ebf0;color:var(--muted);font-size:14px}
+summary{cursor:pointer;padding:15px 32px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:20px;line-height:1}
+details[open] summary:after{content:"−"}
+details code{display:block;color:#102a40;margin:0 32px 19px;overflow-wrap:anywhere;user-select:all}
+footer{padding:22px 3px 34px;color:var(--muted);font-size:13px;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #0879b6;outline-offset:2px}
+@media(max-width:920px){
+.hero{padding:34px 28px 40px}.copy{max-width:60%}.art{width:45%}.button{padding:13px;font-size:14px}.source code{font-size:12px}
+}
+@media(max-width:740px){
+#fade{display:none}#landscape{transform:translateY(45px)}
+body{padding:0 15px}header{padding:18px 2px}.platform{font-size:12px;gap:3px}.brand{gap:8px;font-size:19px}.brand img{width:32px;height:32px}
+.hero{padding:0}.art{position:static;width:100%;height:clamp(154px,42vw,260px)}.copy{max-width:none;padding:23px 20px 33px}
+h1{font-size:clamp(36px,9.8vw,48px)}h1 span{display:inline}
+.hero p{font-size:15px;margin:13px 0 18px;max-width:none}
+.buttons{gap:8px}.button{padding:13px 4px;gap:6px;flex:1;white-space:nowrap}
+.source{margin-top:14px;padding:3px 3px 3px 10px;gap:3px;width:100%}
+.source code{font-size:11.5px}button{padding:12px}
+.panel{border-radius:20px}.pack{margin-top:15px}.card{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:19px}
+.card img{width:52px;height:52px}.intro{gap:6px}h2{font-size:18px}.card p{font-size:14px}.download{grid-column:1/-1;width:100%}
+summary{padding:14px 19px}details code{margin:0 19px 16px}footer{font-size:12px;gap:8px}
+}
+@media(max-width:365px){.button{font-size:13px;gap:4px}.button svg{width:16px}.copy{padding-left:14px;padding-right:14px}.platform svg{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="CydiaIcon.png" width="38" height="38" alt="">CarFlex</div>
+  <div class="platform"><svg width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="1" width="10" height="18" rx="2.5"/><path d="M8 16h4"/></svg>Dopamine RootHide</div>
+</header>
+<main>
+  <section class="hero panel">
+    <svg class="art" viewBox="0 0 510 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cceaf7"/><stop offset=".52" stop-color="#fff4dd"/></linearGradient>
+        <linearGradient id="veil"><stop stop-color="white"/><stop offset=".38" stop-color="white" stop-opacity="0"/></linearGradient>
+        <linearGradient id="valley" x1="0" x2=".7" y2="1"><stop stop-color="#67d6c1"/><stop offset="1" stop-color="#08747e"/></linearGradient>
+        <linearGradient id="near" x1="0" x2="1" y2="1"><stop stop-color="#1d8793"/><stop offset="1" stop-color="#07354f"/></linearGradient>
+        <path id="tree" d="M0 0l-8 2 5-10-4 1 5-10-3 1 5-13 5 13-3-1 5 10-4-1 5 10z"/>
+        <path id="road" d="M123 528C214 401 518 414 438 328 383 278 153 341 193 276 220 244 367 257 333 225 307 201 238 211 256 185"/>
+      </defs>
+      <rect width="510" height="460" fill="url(#sky)"/>
+      <g id="landscape">
+      <circle cx="338" cy="133" r="65" fill="#ffb771"/>
+      <g fill="#fff" opacity=".78"><path d="M83 95q4-14 34-14 24-44 60-6 23-5 33 12 18-2 29 8zM361 117q4-6 18-6 9-23 29-17 23-25 46 3 29-2 38 20z"/></g>
+      <path fill="#9bcbd6" d="M0 218 124 124 193 175 247 142 322 195 438 112 521 154V270H0"/>
+      <path fill="#569aad" d="M0 179 104 125 146 154 158 150 265 211 336 187 374 159 395 163 478 111 520 121V270H0"/>
+      <path fill="#33768c" d="M500 147 520 144V244H150Q310 220 368 206L441 167 459 171Z"/>
+      <path fill="#78c6bc" d="M0 134Q98 140 180 178T335 215L0 359"/>
+      <path fill="#a0e3d3" d="M0 206Q220 193 490 229L540 454H0"/>
+      <path fill="url(#valley)" d="M0 154Q123 174 227 235T520 220V480H0"/>
+      <path fill="#318c88" d="M510 187Q395 208 330 288T74 419L510 474"/>
+      <path fill="url(#near)" d="M0 224Q50 236 138 299T415 320L515 248V470H0"/>
+      <g fill="#237f82">
+        <use href="#tree" x="409" y="224"/><use href="#tree" transform="translate(432 225) scale(1.5)"/><use href="#tree" x="449" y="217"/>
+        <use href="#tree" x="482" y="221"/><use href="#tree" transform="translate(504 214) scale(2)"/>
+      </g>
+      <path d="M321 214q41 23 7 29l-83 17-31-2 21-6q118-11 86-38" fill="#4eaa9e"/>
+      <path d="M245 185Q226 202 289 209T342 235C331 258 157 253 213 286 273 318 465 258 473 342S332 415 324 480H42C76 401 341 383 406 350 435 336 344 332 258 330 104 326 149 263 208 254 373 232 341 231 317 218T245 185" fill="#bbebce"/>
+      <path d="M258 184Q237 204 290 208T342 234C331 254 139 252 208 290 262 318 458 268 468 342S311 411 305 480H58C100 404 345 389 413 350 448 330 337 327 258 326 113 324 151 266 210 256 370 231 341 230 314 217T258 184" fill="#21465c"/>
+      <use href="#road" stroke="#fff8da" stroke-width="3" stroke-dasharray="12 11" fill="none"/>
+      <path d="M392 462Q436 397 520 381V465" fill="#0a3548"/>
+      <g fill="#0a3548">
+        <use href="#tree" transform="translate(464 422) scale(2.4)"/><use href="#tree" transform="translate(499 408) scale(3.9)"/>
+        <use href="#tree" transform="translate(139 343) scale(2.3)"/><use href="#tree" transform="translate(168 356) scale(1.7)"/>
+      </g>
+      <ellipse cx="258" cy="186" rx="17" ry="4" fill="#102a40" opacity=".32"/>
+      <path d="M258 185c-8-10-33-35-33-55a33 33 0 0 1 66 0c0 20-25 45-33 55" fill="#ef633c" stroke="#fff" stroke-width="4"/>
+      <circle cx="258" cy="130" r="12" fill="#fff"/>
+      </g>
+      <rect id="fade" width="510" height="460" fill="url(#veil)"/>
+    </svg>
+    <div class="copy">
+      <h1>Nguồn <span>CarFlex</span></h1>
+      <p>Cài và cập nhật CarFlex Workspace trên iPhone bằng Sileo hoặc Zebra.</p>
+      <div class="buttons">
+        <a class="button primary" href="sileo://source/https://phucluis1402-cyber.github.io/carflex/">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 12 2l10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Thêm vào Sileo</a>
+        <a class="button" href="zbra://sources/add/https://phucluis1402-cyber.github.io/carflex/">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h20l-3 4H2zm20 18H2l3-4h17zM11 9h7l-5 6H6z"/></svg>Thêm vào Zebra</a>
+      </div>
+      <div class="source">
+        <code id="url">https://phucluis1402-cyber.github.io/carflex/</code>
+        <button type="button" aria-label="Sao chép địa chỉ nguồn" title="Sao chép địa chỉ nguồn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H5a2 2 0 0 0-2 2v10h2"/></svg>
+        </button>
+        <span role="status" id="status"></span>
+      </div>
+    </div>
+  </section>
+  <section class="panel pack">
+    <div class="card">
+      <img src="CydiaIcon.png" width="68" height="68" alt="">
+      <div>
+        <div class="intro"><h2>CarFlex Workspace</h2><span class="tag">0.1.0~simulator1</span></div>
+        <p>Thử chia màn hình với ứng dụng mẫu và GPS giả lập. Không cần ô tô.</p>
+      </div>
+      <a class="download" href="debs/local.carflex.workspace.simulator_0.1.0~simulator1_iphoneos-arm64e.deb" download><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Tải DEB · 91,5 KiB</a>
+    </div>
+    <details><summary>Kiểm tra SHA-256</summary><code>0e9283e8898d3fdf404cc2821ea9345434a0649e72304ea59f90dfea5daa6bab</code></details>
+  </section>
+</main>
+<footer><span>iOS 15 trở lên · iphoneos-arm64e</span><span><a href="Release">Release</a> &nbsp;·&nbsp; <a href="Packages">Packages</a></span></footer>
+<script>
+const url = document.getElementById('url')
+const message = document.getElementById('status')
+document.querySelector('button').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(url.textContent)
+    message.textContent = 'Đã sao chép địa chỉ nguồn'
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(url)
+    window.getSelection().removeAllRanges()
+    window.getSelection().addRange(range)
+    message.textContent = 'Nhấn giữ địa chỉ để sao chép'
+  }
+})
+</script>
+</body>
+</html>

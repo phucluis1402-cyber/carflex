@@ -1,0 +1,25 @@
+Origin: CarFlex
+Label: CarFlex
+Suite: stable
+Codename: stable
+Version: 0.1.0~simulator1
+Architectures: iphoneos-arm64e
+Components: main
+Description: CarFlex Workspace for Dopamine RootHide
+Date: Mon, 21 Dec 2026 08:19:18 GMT
+MD5Sum:
+ e743f0b045eadbcec439222ed60fc324 770 Packages
+ 09cd88830cc493315eed2f7db809a347 491 Packages.gz
+ 433b736a286bfcd68165bcb90ba7c354 547 Packages.bz2
+SHA1:
+ aedb18c09e531b3df28ff3081a2742a0fb249d4b 770 Packages
+ 9cdda19b255633491b1c2c158ac89e5dcead396f 491 Packages.gz
+ b6613df0ddc7ed40681765ab66b1b094fa5ee57b 547 Packages.bz2
+SHA256:
+ 2e387a8beb15f5deb001827a2282bf29a72fd970b7bf5a1e8f2b487f4822e012 770 Packages
+ 908c63cf86fb3d191a9a421a2c0ad0d9dabbd4bcf42360c753be95d9ab79d7fc 491 Packages.gz
+ 540a5cb1be0e6f0a68a2f65205f59d118df27f8d18314671f47b54f85c188318 547 Packages.bz2
+SHA512:
+ 3a20cdaa4555d624ee4e5865f5603e1cefa3a8e1e8eda4255af3fe20bfc0899a511efaeac88385d7463308504d4a9da4cebd491975f0964a6e9b20d2e3f4a3c1 770 Packages
+ a70aaa4fe9b26116cf00bf5089301f9fbe1b2596bc505b4eba911231beab0a8c41d31d1794d0a8976824aa7496983b9bdc9beb20ba79ecd9ae5c418cefa7467c 491 Packages.gz
+ c631be57b81e45127b13c1150d4baf39fc5933ca9a33350895312e13c37673fab86d1997721d22acd6a3ab27ac6fd1583dde8bae8a6cbb2115ab52052e29403d 547 Packages.bz2
