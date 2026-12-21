@@ -1,5 +1,16 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator4
+
+- Hồ sơ xe độc lập, ghim cặp ứng dụng mẫu, tùy chọn khi ngắt, Dock trái hoặc phải hoặc ẩn, lề và kích thước tùy chỉnh.
+- Bong bóng tròn, viên thuốc và thẻ ngang. Thử ngắt tín hiệu, chuyển nguồn và cảnh báo với dữ liệu mẫu trong Cài đặt → Nguồn tốc độ.
+- GPS iPhone mặc định tắt. Nguồn thật cần quyền vị trí. GPS nền chỉ dùng khi bật riêng trong phiên. Không lưu tọa độ. Không suy đoán giới hạn đường. WYN và CarFlex Drive chưa có kênh tích hợp đã xác minh.
+- Danh sách tự nhập không mở ứng dụng thật. Chưa xác minh trên thiết bị hoặc CarPlay. Chỉ thử khi xe đỗ.
+
+[Tải DEB RootHide](https://phucluis1402-cyber.github.io/carflex/debs/local.carflex.workspace.simulator_0.1.0~simulator4_iphoneos-arm64e.deb) · [Bản phát hành](https://github.com/phucluis1402-cyber/carflex/commit/d5058fdd9d3195293b7185439fb0c6a596afadbf)
+
+Kích thước 156.304 byte. SHA-256 `c9f77878c3d882a236c4a1acc859e01ae50fdea6f9d2d70956e96d78acf5730f`.
+
 ## 0.1.0~simulator3
 
 - Năm tab tiếng Việt với thẻ kết nối mô phỏng, lối tắt, phiên gần nhất và cài đặt.
