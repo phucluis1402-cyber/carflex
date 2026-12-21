@@ -1,5 +1,12 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator5
+
+- Thay đổi hai lối vào Cài đặt và cách đọc cấu hình cũ sau báo cáo văng trên simulator4. Chưa xác nhận trên iPhone. Nâng cấp trực tiếp, giữ CarFlex cũ và hồ sơ hiện có.
+- Khôi phục từng nhóm, xem trước bong bóng, kiểm tra GPS iPhone theo yêu cầu. Xem báo cáo trước khi chia sẻ tại Trên xe → Chẩn đoán.
+- Danh sách tự nhập chỉ đọc thông tin bạn chọn. Chưa có kết nối WYN hoặc khả năng mở ứng dụng thật trên CarPlay.
+- Gói RootHide 168.566 byte. SHA-256 `160d091d9e2d7c19b4bb982438b1907fff78f57284b24f2997983c19edb3f305`.
+
 ## 0.1.0~simulator4
 
 - Hồ sơ xe độc lập, ghim cặp ứng dụng mẫu, tùy chọn khi ngắt, Dock trái hoặc phải hoặc ẩn, lề và kích thước tùy chỉnh.
