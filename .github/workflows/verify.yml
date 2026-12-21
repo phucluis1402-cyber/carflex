@@ -1,10 +1,13 @@
 name: Verify CarFlex Pages
 on:
+  deployment_status:
+  workflow_dispatch:
   push:
     branches: [checks/pages]
 permissions: {}
 jobs:
   verify:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
     name: HTTPS and package integrity
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -15,15 +18,16 @@ jobs:
           set -euo pipefail
           base=https://phucluis1402-cyber.github.io/carflex/
           mkdir debs
-          cat > expected.sha256 <<'END'
-          e52f98e92ed0ee569244c7716dcbeb283d37c4db6e987224d0aa76c629da6de6  CydiaIcon.png
-          2e387a8beb15f5deb001827a2282bf29a72fd970b7bf5a1e8f2b487f4822e012  Packages
-          540a5cb1be0e6f0a68a2f65205f59d118df27f8d18314671f47b54f85c188318  Packages.bz2
-          908c63cf86fb3d191a9a421a2c0ad0d9dabbd4bcf42360c753be95d9ab79d7fc  Packages.gz
-          4e537757a47c9cbc2d97933df03692f0e163ff0eef3e99acafa3c5ef0b9fad83  Release
-          0e9283e8898d3fdf404cc2821ea9345434a0649e72304ea59f90dfea5daa6bab  debs/local.carflex.workspace.simulator_0.1.0~simulator1_iphoneos-arm64e.deb
-          0266128a5e2135de6834c40cecceb793d38fb3477c755f4283be445473d64584  index.html
-          END
+          git clone -q --no-checkout --branch gh-pages --depth 1 https://github.com/phucluis1402-cyber/carflex.git published
+          commit=$(git -C published rev-parse HEAD)
+          echo "Checking gh-pages $commit"
+          test "$(git -C published ls-tree -r --name-only HEAD | wc -l)" = 8
+          deb=$(git -C published ls-tree -r --name-only HEAD -- debs)
+          [[ "$deb" =~ ^debs/local\.carflex\.workspace\.simulator_[0-9][A-Za-z0-9.~+-]*_iphoneos-arm64e\.deb$ ]]
+          for item in Release Packages Packages.gz Packages.bz2 CydiaIcon.png index.html "$deb"; do
+            hash=$(git -C published show "HEAD:$item" | sha256sum | cut -d' ' -f1)
+            echo "$hash  $item" >> expected.sha256
+          done
           verify_release() {
             while read -r hash file; do
               path="$file"
@@ -49,7 +53,13 @@ jobs:
           test "$file" = "$(echo debs/*.deb)"
           test "$(stat -c %s "$file")" = "$(awk '/^Size: /{print $2}' Packages)"
           awk '/^SHA256: /{print $2 "  " target}' target="$file" Packages | sha256sum --check -
+          test "$(dpkg-deb -f "$file" Package)" = local.carflex.workspace.simulator
+          test "$(dpkg-deb -f "$file" Architecture)" = iphoneos-arm64e
+          test "$(dpkg-deb -f "$file" Version)" = "$(awk '/^Version: /{print $2}' Packages)"
+          test "$(dpkg-deb -f "$file" Version)" = "$(awk '/^Version: /{print $2}' Release)"
+          grep -Fq "sileo://source/$base" index.html
+          grep -Fq "zbra://sources/add/$base" index.html
           dpkg-deb -f "$file" Package Version Architecture
           sha256sum "$file"
-          echo "Verified $base" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified $base at $commit" >> "$GITHUB_STEP_SUMMARY"
           sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
