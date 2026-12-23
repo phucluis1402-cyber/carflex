@@ -1,5 +1,12 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator7
+
+- Điều khiển từng cửa sổ, thu nhỏ, khôi phục, đổi chỗ và chọn cửa sổ đang thao tác. Hỗ trợ xem trước dọc và sắp xếp thêm thao tác trong menu bong bóng.
+- Mục Trên máy thử đọc metadata gói ứng dụng khi có quyền. Kết quả có thể trống. Thẻ xem trước không chạy app thật. Bản nhập và ứng dụng mẫu được tách riêng.
+- Chẩn đoán có kiểm tra metadata theo yêu cầu. Chưa xác minh trên iPhone hoặc CarPlay. Chỉ thao tác khi đã đỗ an toàn.
+- Gói RootHide 188.314 byte. SHA-256 `2063ea6aefd3f1c27b2237dc4da9c147ac56a3597239ebbc1c766860b3ab3238`.
+
 ## 0.1.0~simulator6
 
 - Sửa thứ tự khởi tạo sau báo cáo simulator5 văng khi chạm biểu tượng. Tạo tab sau khi có phiên làm việc. Kiểm tra màn hình Cài đặt trước khi thêm vào danh sách tab.
