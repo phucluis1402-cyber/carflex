@@ -1,5 +1,12 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator8
+
+- Thử cửa sổ UIKit nội bộ khi đã đỗ. Đổi cỡ, thu nhỏ, khôi phục, chạm, cuộn, đổi màu và thử chuyển nguồn tốc độ mẫu. Mặc định tắt.
+- Danh mục hỗ trợ tên bản địa hóa, cập nhật theo thư mục đọc được và nhập tệp USB tùy chọn. Không cần nhập tệp để chạy phòng thử.
+- Nâng cấp tại chỗ. Giữ nguyên CarFlex cũ. Chưa xác minh trên iPhone, chưa có hosting ứng dụng khác, chạm từ xa hay WYN.
+- Gói RootHide 202.378 byte. SHA-256 `c76ac2d05126b1854ad8759a6f0bc20e966e011e7ae60c6d44966f461cfeb94f`.
+
 ## 0.1.0~simulator7
 
 - Điều khiển từng cửa sổ, thu nhỏ, khôi phục, đổi chỗ và chọn cửa sổ đang thao tác. Hỗ trợ xem trước dọc và sắp xếp thêm thao tác trong menu bong bóng.
