@@ -1,17 +1,17 @@
 Package: local.carflex.workspace.simulator
 Name: CarFlex Workspace
-Version: 0.1.0~simulator6
+Version: 0.1.0~simulator7
 Architecture: iphoneos-arm64e
 Maintainer: CarFlex Workspace
 Author: CarFlex Workspace
 Section: Utilities
 Depends: firmware (>= 15.0), uikittools
-Installed-Size: 472
+Installed-Size: 524
 Description: Standalone Vietnamese workspace simulator for iPhone. Demo apps, vehicle profiles and optional iPhone GPS speed.
-Filename: debs/local.carflex.workspace.simulator_0.1.0~simulator6_iphoneos-arm64e.deb
-Size: 169192
-MD5sum: f99b5ca564543c9151c09e0a7a094a34
-SHA1: 2df39f4d63148b920c6cd358f7b38fe743f8a66e
-SHA256: 02cd288aecfc8a372270c40991bd53265e3e1e70e0223a3257c54243c40e55de
-SHA512: 31950ce7186213d6ae7d932a2c1c6a0746e06fdb28aa0956967e3b757f3f750fa834f6706b2054411bd76c35152d1416bc82d52713068cfac01de7774e4f9e44
+Filename: debs/local.carflex.workspace.simulator_0.1.0~simulator7_iphoneos-arm64e.deb
+Size: 188314
+MD5sum: fce5bc7831c452cead6430d9f25c2cbd
+SHA1: 4fd0ecd5037d5ef30cbed5eb2efd590baf00f547
+SHA256: 2063ea6aefd3f1c27b2237dc4da9c147ac56a3597239ebbc1c766860b3ab3238
+SHA512: 270ba2994315c9d1bcdd88577a0f0e95a1ef0858a43939022a475e50ca7adbb931462186ff09042976ea45e1cd0ada2fab37486d918d0d46f03f4b2fb3c96379
 
