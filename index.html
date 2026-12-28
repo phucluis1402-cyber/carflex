@@ -69,7 +69,7 @@ h1{font-size:clamp(36px,9.8vw,48px)}h1 span{display:inline}
 .source{margin-top:14px;padding:3px 3px 3px 10px;gap:3px;width:100%}
 .source code{font-size:11.5px}button{padding:12px}
 .panel{border-radius:20px}.pack{margin-top:15px}.card{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:19px}
-.card img{width:52px;height:52px}.intro{gap:6px}h2{font-size:18px}.card p{font-size:14px}.download{grid-column:1/-1;width:100%}
+.card img,.card .bench{width:52px;height:52px}.intro{gap:6px}h2{font-size:18px}.card p{font-size:14px}.download{grid-column:1/-1;width:100%}
 summary{padding:14px 19px}details code{margin:0 19px 16px}footer{font-size:12px;gap:8px}
 }
 @media(max-width:365px){.button{font-size:13px;gap:4px}.button svg{width:16px}.copy{padding-left:14px;padding-right:14px}.platform svg{display:none}}
@@ -124,7 +124,7 @@ summary{padding:14px 19px}details code{margin:0 19px 16px}footer{font-size:12px;
     </svg>
     <div class="copy">
       <h1>Nguồn <span>CarFlex</span></h1>
-      <p>Cài và cập nhật CarFlex Workspace trên iPhone bằng Sileo hoặc Zebra.</p>
+      <p>Cài CarFlex Workspace bằng Sileo hoặc Zebra. Thêm Bench nếu bạn muốn thử gửi mẫu.</p>
       <div class="buttons">
         <a class="button primary" href="sileo://source/https://phucluis1402-cyber.github.io/carflex/">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 12 2l10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Thêm vào Sileo</a>
@@ -144,12 +144,23 @@ summary{padding:14px 19px}details code{margin:0 19px 16px}footer{font-size:12px;
     <div class="card">
       <img src="CydiaIcon.png" width="68" height="68" alt="">
       <div>
-        <div class="intro"><h2>CarFlex Workspace</h2><span class="tag">0.1.0~simulator9</span></div>
+        <div class="intro"><h2>CarFlex Workspace</h2><span class="tag">0.1.0~simulator9-1</span></div>
         <p>Hồ sơ xe, chia màn hình mẫu và bong bóng tốc độ. GPS iPhone chỉ bật khi bạn chọn và cấp quyền.</p>
       </div>
-      <a class="download" href="debs/local.carflex.workspace.simulator_0.1.0~simulator9_iphoneos-arm64e.deb" download><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Tải DEB · 209,4 KiB</a>
+      <a class="download" href="debs/local.carflex.workspace.simulator_0.1.0~simulator9-1_iphoneos-arm64e.deb" download><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Tải DEB · 213,4 KiB</a>
     </div>
-    <details><summary>Kiểm tra SHA-256</summary><code>cc008612b3c3029cce8283b474554ef2c71b3b4a8958ded36a160dd2aa065468</code></details>
+    <details><summary>Kiểm tra SHA-256</summary><code>c83c79ff2c0759c927f01455982c8c23971a002799e5987955a01a8bd9071ee2</code></details>
+  </section>
+  <section class="panel pack">
+    <div class="card">
+      <svg class="bench" width="68" height="68" viewBox="0 0 68 68" aria-hidden="true"><rect width="68" height="68" rx="16" fill="#103348"/><path d="M16 25h36M16 43h36" stroke="#6ce2d1" stroke-width="4" stroke-linecap="round"/><g fill="#fff"><circle cx="27" cy="25" r="6"/><circle cx="41" cy="43" r="6"/></g></svg>
+      <div>
+        <div class="intro"><h2>CarFlex Bench</h2><span class="tag">0.1.0~simulator9-1</span></div>
+        <p>Gói tùy chọn, cài riêng để dùng Thử nhanh trong Chẩn đoán. Chỉ gửi mẫu khi xe đã đỗ.</p>
+      </div>
+      <a class="download" href="debs/local.carflex.workspace.bench_0.1.0~simulator9-1_iphoneos-arm64e.deb" download><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Tải DEB · 30,3 KiB</a>
+    </div>
+    <details><summary>Kiểm tra SHA-256</summary><code>267ccc3d0e05b5b809c8c936ed4d43e77742eda823acecca1c731775e173ce95</code></details>
   </section>
 </main>
 <footer><span>iOS 15 trở lên · iphoneos-arm64e</span><span><a href="Release">Release</a> &nbsp;·&nbsp; <a href="Packages">Packages</a></span></footer>

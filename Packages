@@ -1,6 +1,6 @@
 Package: local.carflex.workspace.simulator
 Name: CarFlex Workspace
-Version: 0.1.0~simulator9
+Version: 0.1.0~simulator9-1
 Architecture: iphoneos-arm64e
 Maintainer: CarFlex Workspace
 Author: CarFlex Workspace
@@ -8,10 +8,27 @@ Section: Utilities
 Depends: firmware (>= 15.0), uikittools
 Installed-Size: 612
 Description: Standalone Vietnamese workspace simulator for iPhone. Vehicle profiles, optional iPhone GPS and an experimental local Bench link.
-Filename: debs/local.carflex.workspace.simulator_0.1.0~simulator9_iphoneos-arm64e.deb
-Size: 214416
-MD5sum: 805e082518277362b3941230411ddbdd
-SHA1: 008bd22c841cdade73d321881a29ab0fdb5e5ce4
-SHA256: cc008612b3c3029cce8283b474554ef2c71b3b4a8958ded36a160dd2aa065468
-SHA512: 3906f2fd919688e9d8844f25e7af685c9efcfc923be7777013145c0f44942538d98192f92831953c99df5a7f46b1381b34650e6d559136c09a655b9113a70f95
+Filename: debs/local.carflex.workspace.simulator_0.1.0~simulator9-1_iphoneos-arm64e.deb
+Size: 218474
+MD5sum: f9f4705a1515532c494493d0e9d8f9b7
+SHA1: c473d93da4ae4467811f566959b4815fa057e6d4
+SHA256: c83c79ff2c0759c927f01455982c8c23971a002799e5987955a01a8bd9071ee2
+SHA512: d1873025338506dacfe2690a3598dc6aa9ae8250d93b21f92359ece0af1da43ad37e1cff09d6699509e2c2a86ce6d0f4e5b0c27af5dbeecfdd1cf1a54fa32d26
+
+Package: local.carflex.workspace.bench
+Name: CarFlex Bench
+Version: 0.1.0~simulator9-1
+Architecture: iphoneos-arm64e
+Maintainer: CarFlex Workspace
+Author: CarFlex Workspace
+Section: Development
+Depends: firmware (>= 15.0), uikittools
+Installed-Size: 140
+Description: Ứng dụng thử tùy chọn cho CarFlex Workspace. Chọn Thử nhanh trong Chẩn đoán khi đã đỗ.
+Filename: debs/local.carflex.workspace.bench_0.1.0~simulator9-1_iphoneos-arm64e.deb
+Size: 31002
+MD5sum: c9e081adbecc51b84f24c840af2931a5
+SHA1: cb5ce6011a24272074d389083be52a5a4ed35437
+SHA256: 267ccc3d0e05b5b809c8c936ed4d43e77742eda823acecca1c731775e173ce95
+SHA512: 695ed7604849613811b83fd3465823b18a996e8877133cdbc794bf1bab00b8fafdcab7087499eeef4d7e0cd13f5b851f2141458b738ecaea5702eae18c73e71f
 
