@@ -79,7 +79,14 @@ jobs:
               seen.add(file)
               data = Path(file).read_bytes()
               assert len(data) == int(pkg['Size']) and hashlib.sha256(data).hexdigest() == pkg['SHA256']
-              assert pkg['Version'] == release['Version'] and pkg['Architecture'] == 'iphoneos-arm64e'
+              assert pkg['Architecture'] == 'iphoneos-arm64e'
+              if key == 'local.carflex.workspace.simulator':
+                  assert pkg['Version'] == release['Version']
+              else:
+                  assert pkg['Version'] == '0.1.0~simulator9-1'
+                  assert pkg['SHA256'] == '267ccc3d0e05b5b809c8c936ed4d43e77742eda823acecca1c731775e173ce95'
+              assert file == f"debs/{key}_{pkg['Version']}_iphoneos-arm64e.deb"
+              assert pkg['Version'] in Path('index.html').read_text()
               assert pkg['Depends'] == 'firmware (>= 15.0), uikittools'
               for field in ('Package', 'Version', 'Architecture', 'Depends'):
                   assert subprocess.check_output(['dpkg-deb', '-f', file, field], text=True).strip() == pkg[field]
