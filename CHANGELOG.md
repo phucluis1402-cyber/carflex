@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator9
+
+- Cô lập trạng thái hai cửa sổ mô phỏng, theo dõi lỗi và khôi phục từng phiên. Chẩn đoán có CPU, RAM và nguồn tốc độ.
+- Thêm phép thử trao đổi dữ liệu cục bộ tự nguyện với ứng dụng thử riêng. Không cần ghép để chạy Workspace. Chưa xác minh trên iPhone, chưa có hosting scene ngoài hay CarPlay thật.
+- Gói RootHide 214.416 byte. SHA-256 `cc008612b3c3029cce8283b474554ef2c71b3b4a8958ded36a160dd2aa065468`.
+
 ## 0.1.0~simulator8
 
 - Thử cửa sổ UIKit nội bộ khi đã đỗ. Đổi cỡ, thu nhỏ, khôi phục, chạm, cuộn, đổi màu và thử chuyển nguồn tốc độ mẫu. Mặc định tắt.
