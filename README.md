@@ -10,15 +10,17 @@ https://phucluis1402-cyber.github.io/carflex/
 
 Làm mới nguồn **CarFlex**, tìm **CarFlex Workspace** rồi chọn cài đặt. Trình mô phỏng dùng ứng dụng mẫu. Mặc định tốc độ là dữ liệu mẫu. Có thể thử giao diện trên iPhone khi chưa kết nối ô tô.
 
-**0.1.0~simulator9-1 (9.1)** có hai gói cài riêng. **CarFlex Workspace** hoạt động độc lập. Chỉ cài thêm **CarFlex Bench** nếu muốn thử trao đổi dữ liệu. Nếu đã cài cả hai bản 9, chọn cập nhật từng gói. Nếu đã có đúng 9.1 từ tệp DEB, bạn không cần cài lại.
+**0.1.0~simulator10** cập nhật CarFlex Workspace. Chọn cập nhật trong Sileo hoặc Zebra. Giữ hồ sơ cũ và CarFlex đã cài. **CarFlex Bench 9.1** vẫn là gói tùy chọn, cài và gỡ riêng. Đã có Bench 9.1 thì không cần cài lại để thử nhanh.
 
-Khi xe đã đỗ, mở **Trên xe → Chẩn đoán → Thử kết nối Bench → Thử nhanh**. Chỉnh thanh màu trong Bench, chọn **Gửi mẫu → Về Workspace**, rồi đối chiếu trên hai màn hình. Không cần nhập mã ghép hoặc cấp GPS. Đây là một mẫu gửi khi ứng dụng ở tiền cảnh. Chưa xác minh truyền liên tục trong nền. Không chia sẻ mã của chế độ ghép liên tục.
+Chỉ thử khi đã đỗ an toàn. Vào **Trên xe → Chẩn đoán → Kiểm thử tổng hợp Simulator 10 → Bắt đầu**. Chọn từng mục rồi quay về bảng để xem kết quả. Có thể dùng mô phỏng chia hai cửa sổ, thay đổi tỷ lệ và đổi trục trên/dưới khi đủ chiều cao. Chọn **Dừng → Xuất báo cáo** để xem trước khi chia sẻ.
 
-Mục **Ứng dụng → Trên máy** chỉ đọc gói cùng thư mục nếu được phép. Tệp USB là bản nhập tùy chọn có thể cũ. Danh mục không mở ứng dụng khác. Chưa kiểm thử bản này trên iPhone. Chưa có hosting từ app khác, WYN hay CarPlay thật.
+Thử nhanh trả về một mẫu do người dùng xác nhận. Chế độ ghép liên tục là thử nghiệm riêng. Hãy chọn cùng chế độ ở hai ứng dụng, chỉ nhập mã trong Bench và chuyển về Workspace ngay sau khi ghép. Không chia sẻ mã. iOS có thể giới hạn chạy nền. Không dùng để lái xe.
+
+Mục **Ứng dụng → Trên máy** chỉ đọc metadata gói trong các thư mục Applications được phép. Bản USB có thể cũ. Mở Bench riêng qua đường mở ứng dụng không chứng minh đã nhúng được nội dung sống. Chưa nghiệm thu Simulator 10 trên iPhone, GPS nền liên tục, WYN, hosting ứng dụng khác hay CarPlay thật.
 
 Bản này có hồ sơ xe, bảy ứng dụng mẫu và GPS iPhone tùy chọn. GPS thật mặc định tắt. Bật quyền vị trí trong khi dùng nếu chọn GPS iPhone. Chỉ bật GPS nền nếu cần. Thoát mô phỏng để dừng. Thử **Mô phỏng → Xác nhận đã đỗ → Chia → Bản đồ và Nhạc → Áp dụng bố cục** khi xe đỗ an toàn. Chạm tên ở đầu từng cửa sổ để đổi ứng dụng.
 
-Nếu gặp lỗi trùng tệp với CarFlex cũ, hãy làm mới nguồn, bỏ bản `0.1.0~simulator1` khỏi hàng đợi và chọn bản `0.1.0~simulator9-1` hoặc mới hơn. Giữ nguyên ứng dụng CarFlex cũ. [Chi tiết bản sửa](CHANGELOG.md).
+Nếu gặp lỗi trùng tệp với CarFlex cũ, hãy làm mới nguồn, bỏ bản `0.1.0~simulator1` khỏi hàng đợi và chọn bản `0.1.0~simulator10` hoặc mới hơn. Giữ nguyên ứng dụng CarFlex cũ. [Chi tiết bản sửa](CHANGELOG.md).
 
 - [Chỉ mục gói](https://phucluis1402-cyber.github.io/carflex/Packages) · [Thông tin nguồn](https://phucluis1402-cyber.github.io/carflex/Release)
 - [Gói phân phối và trang chủ](https://github.com/phucluis1402-cyber/carflex/tree/gh-pages) · [Kiểm tra HTTPS và SHA-256](https://github.com/phucluis1402-cyber/carflex/actions/workflows/verify.yml)
