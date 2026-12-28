@@ -21,14 +21,19 @@ jobs:
           git clone -q --no-checkout --branch gh-pages --depth 1 https://github.com/phucluis1402-cyber/carflex.git published
           commit=$(git -C published rev-parse HEAD)
           echo "Checking gh-pages $commit"
-          test "$(git -C published ls-tree -r --name-only HEAD | wc -l)" = 8
-          deb=$(git -C published ls-tree -r --name-only HEAD -- debs)
-          [[ "$deb" =~ ^debs/local\.carflex\.workspace\.simulator_[0-9][A-Za-z0-9.~+-]*_iphoneos-arm64e\.deb$ ]]
-          for item in Release Packages Packages.gz Packages.bz2 CydiaIcon.png index.html "$deb"; do
+          mapfile -t debs < <(git -C published ls-tree -r --name-only HEAD -- debs)
+          # The deployment hook may still point at the previous, Workspace-only tree.
+          [[ ${#debs[@]} == 1 || ${#debs[@]} == 2 ]]
+          test "$(git -C published ls-tree -r --name-only HEAD | wc -l)" = "$((7+${#debs[@]}))"
+          for deb in "${debs[@]}"; do
+            [[ "$deb" =~ ^debs/local\.carflex\.workspace\.(bench|simulator)_[0-9][A-Za-z0-9.~+-]*_iphoneos-arm64e\.deb$ ]]
+          done
+          for item in Release Packages Packages.gz Packages.bz2 CydiaIcon.png index.html "${debs[@]}"; do
             hash=$(git -C published show "HEAD:$item" | sha256sum | cut -d' ' -f1)
             echo "$hash  $item" >> expected.sha256
           done
           verify_release() {
+            local path code hash file
             while read -r hash file; do
               path="$file"
               if [[ "$file" == index.html ]]; then path=""; fi
@@ -48,26 +53,44 @@ jobs:
           grep -Fx 'Architectures: iphoneos-arm64e' Release
           gzip -dc Packages.gz | cmp - Packages
           bzip2 -dc Packages.bz2 | cmp - Packages
-          test "$(grep -c '^Package: ' Packages)" = 1
-          file=$(awk '/^Filename: /{print $2}' Packages)
-          test "$file" = "$(echo debs/*.deb)"
-          test "$(stat -c %s "$file")" = "$(awk '/^Size: /{print $2}' Packages)"
-          awk '/^SHA256: /{print $2 "  " target}' target="$file" Packages | sha256sum --check -
-          test "$(dpkg-deb -f "$file" Package)" = local.carflex.workspace.simulator
-          test "$(dpkg-deb -f "$file" Architecture)" = iphoneos-arm64e
-          test "$(dpkg-deb -f "$file" Version)" = "$(awk '/^Version: /{print $2}' Packages)"
-          test "$(dpkg-deb -f "$file" Version)" = "$(awk '/^Version: /{print $2}' Release)"
           grep -Fq "sileo://source/$base" index.html
           grep -Fq "zbra://sources/add/$base" index.html
-          dpkg-deb -f "$file" Package Version Architecture
-          python3 - "$file" <<'PYTHON'
-          import plistlib, subprocess, sys, tarfile
-          deb = sys.argv[1]
-          bundle = 'Applications/CarFlexWorkspace.app/'
-          binary = bundle + 'CarFlexWorkspace'
-          with subprocess.Popen(['dpkg-deb', '--fsys-tarfile', deb], stdout=subprocess.PIPE) as proc:
-              with tarfile.open(fileobj=proc.stdout, mode='r|') as archive:
-                  entries = {}
+          python3 - "${debs[@]}" <<'PYTHON'
+          import hashlib, io, plistlib, subprocess, sys, tarfile
+          from email.parser import BytesParser
+          from pathlib import Path
+
+          release = BytesParser().parsebytes(Path('Release').read_bytes())
+          checks = [row.split() for row in release['SHA256'].splitlines() if row.strip()]
+          assert len(checks) == 3 and {row[2] for row in checks} == {'Packages', 'Packages.gz', 'Packages.bz2'}
+          for digest, size, name in checks:
+              blob = Path(name).read_bytes()
+              assert len(blob) == int(size) and hashlib.sha256(blob).hexdigest() == digest
+          targets = {'local.carflex.workspace.simulator': ('CarFlexWorkspace','CarFlex Workspace')}
+          if len(sys.argv) == 3:
+              targets['local.carflex.workspace.bench'] = ('CarFlexBench','CarFlex Bench')
+          blobs = Path('Packages').read_bytes().strip().split(b'\n\n')
+          assert len(blobs) == len(targets)
+          seen = set()
+          for block in blobs:
+              pkg = BytesParser().parsebytes(block)
+              key = pkg['Package']
+              executable, display = targets.pop(key)
+              file = pkg['Filename']
+              assert file in sys.argv[1:] and file not in seen
+              seen.add(file)
+              data = Path(file).read_bytes()
+              assert len(data) == int(pkg['Size']) and hashlib.sha256(data).hexdigest() == pkg['SHA256']
+              assert pkg['Version'] == release['Version'] and pkg['Architecture'] == 'iphoneos-arm64e'
+              assert pkg['Depends'] == 'firmware (>= 15.0), uikittools'
+              for field in ('Package', 'Version', 'Architecture', 'Depends'):
+                  assert subprocess.check_output(['dpkg-deb', '-f', file, field], text=True).strip() == pkg[field]
+              for field in ('Conflicts', 'Replaces', 'Breaks'):
+                  assert not subprocess.check_output(['dpkg-deb', '-f', file, field]).strip()
+              bundle = 'Applications/' + executable + '.app/'
+              entries, info = {}, {}
+              payload = subprocess.check_output(['dpkg-deb', '--fsys-tarfile', file])
+              with tarfile.open(fileobj=io.BytesIO(payload)) as archive:
                   for member in archive:
                       name = member.name.removeprefix('./')
                       if member.isdir():
@@ -77,15 +100,12 @@ jobs:
                       entries[name] = member.mode
                       if name == bundle + 'Info.plist':
                           info = plistlib.loads(archive.extractfile(member).read())
-              assert proc.wait() == 0
-          assert entries[binary] == 0o755
-          assert info['CFBundleIdentifier'] == 'local.carflex.workspace.simulator'
-          assert info['CFBundleExecutable'] == 'CarFlexWorkspace'
-          assert info['CFBundleDisplayName'] == 'CarFlex Workspace'
-          for key in ('Conflicts', 'Replaces', 'Breaks'):
-              assert not subprocess.check_output(['dpkg-deb', '-f', deb, key]).strip()
-          print('Verified application path /' + binary)
+              assert entries[bundle + executable] == 0o755
+              assert (info['CFBundleIdentifier'],info['CFBundleExecutable'],info['CFBundleDisplayName']) == (key,executable,display)
+              assert file in Path('index.html').read_text() and pkg['SHA256'] in Path('index.html').read_text()
+              print('Verified', key, pkg['Version'], pkg['Size'], pkg['SHA256'])
+          assert not targets
           PYTHON
-          sha256sum "$file"
+          sha256sum "${debs[@]}"
           echo "Verified $base at $commit" >> "$GITHUB_STEP_SUMMARY"
-          sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "${debs[@]}" >> "$GITHUB_STEP_SUMMARY"
