@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator9-1
+
+- Cập nhật Workspace 9.1 và thêm Bench 9.1 dưới dạng gói tùy chọn. Thử nhanh cho phép đối chiếu một mẫu giữa hai ứng dụng khi xe đỗ. Chưa xác minh trên iPhone.
+- Workspace 218.474 byte. SHA-256 `c83c79ff2c0759c927f01455982c8c23971a002799e5987955a01a8bd9071ee2`.
+- Bench 31.002 byte. SHA-256 `267ccc3d0e05b5b809c8c936ed4d43e77742eda823acecca1c731775e173ce95`.
+
 ## 0.1.0~simulator9
 
 - Cô lập trạng thái hai cửa sổ mô phỏng, theo dõi lỗi và khôi phục từng phiên. Chẩn đoán có CPU, RAM và nguồn tốc độ.
