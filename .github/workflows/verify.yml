@@ -22,8 +22,7 @@ jobs:
           commit=$(git -C published rev-parse HEAD)
           echo "Checking gh-pages $commit"
           mapfile -t debs < <(git -C published ls-tree -r --name-only HEAD -- debs)
-          # The deployment hook may still point at the previous, Workspace-only tree.
-          [[ ${#debs[@]} == 1 || ${#debs[@]} == 2 ]]
+          test "${#debs[@]}" = 2
           test "$(git -C published ls-tree -r --name-only HEAD | wc -l)" = "$((7+${#debs[@]}))"
           for deb in "${debs[@]}"; do
             [[ "$deb" =~ ^debs/local\.carflex\.workspace\.(bench|simulator)_[0-9][A-Za-z0-9.~+-]*_iphoneos-arm64e\.deb$ ]]
@@ -67,8 +66,7 @@ jobs:
               blob = Path(name).read_bytes()
               assert len(blob) == int(size) and hashlib.sha256(blob).hexdigest() == digest
           targets = {'local.carflex.workspace.simulator': ('CarFlexWorkspace','CarFlex Workspace')}
-          if len(sys.argv) == 3:
-              targets['local.carflex.workspace.bench'] = ('CarFlexBench','CarFlex Bench')
+          targets['local.carflex.workspace.bench'] = ('CarFlexBench','CarFlex Bench')
           blobs = Path('Packages').read_bytes().strip().split(b'\n\n')
           assert len(blobs) == len(targets)
           seen = set()
@@ -109,3 +107,7 @@ jobs:
           sha256sum "${debs[@]}"
           echo "Verified $base at $commit" >> "$GITHUB_STEP_SUMMARY"
           sha256sum "${debs[@]}" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Pages $commit::HTTP 200 · Release, Packages, Packages.gz, Packages.bz2 verified over HTTPS"
+          for file in "${debs[@]}"; do
+            echo "::notice title=$file::HTTP 200 · $(stat -c %s "$file") bytes · SHA-256 $(sha256sum "$file" | cut -d' ' -f1)"
+          done
