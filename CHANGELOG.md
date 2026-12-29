@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator10-1
+
+- Workspace bản dựng 10.1 có tự kiểm tra logic, danh mục USB giới hạn, trạng thái cửa sổ và đo chuỗi GPS nền. Bảng thử cần Bench 10.1 riêng. Chưa xác minh hosting ứng dụng hoặc CarPlay thật.
+- Workspace 241.502 byte. SHA-256 `a7e2d98af9f2d6c45d2804e989d51a72cbe168facd02d21a633d63525a00ba5c`.
+- Giữ gói tùy chọn Bench 9.1 trên nguồn, SHA-256 `267ccc3d0e05b5b809c8c936ed4d43e77742eda823acecca1c731775e173ce95`.
+
 ## 0.1.0~simulator10
 
 - Cập nhật CarFlex Workspace. Có bảng kiểm thử tổng hợp, luồng thử Bench, GPS dự phòng, lựa chọn chia trên/dưới và báo cáo trên iPhone. Chưa nghiệm thu trên thiết bị.
