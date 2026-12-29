@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator11-2
+
+- Đưa tùy chọn mở riêng vào lưới iPhone và ô xem trước của ứng dụng được hỗ trợ. Tách yêu cầu mở khỏi hàng đợi tải biểu tượng.
+- Bổ sung cách mở Máy tính qua uiopen trên máy phù hợp. Thêm thông báo khi vẫn ở Workspace và kết quả trong Chẩn đoán. Còn chờ xác nhận trên iPhone.
+- Workspace 264162 byte · SHA-256 `6a7eb2518417b86e6b097a6d2fa2aa50c27a4107f802e41fe9c65e2481da6c4a`. Giữ nguyên Bench 9.1 tùy chọn.
+
 ## 0.1.0~simulator11-1
 
 - Nút bật hoặc xem danh sách ứng dụng iPhone nằm ngay đầu Trang chủ. Quản lý ứng dụng mở danh sách trên máy. Ví dụ được tách riêng trong lưới mô phỏng.
