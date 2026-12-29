@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator11-1
+
+- Nút bật hoặc xem danh sách ứng dụng iPhone nằm ngay đầu Trang chủ. Quản lý ứng dụng mở danh sách trên máy. Ví dụ được tách riêng trong lưới mô phỏng.
+- Bản 11.1 có thêm dòng Giao diện đang chạy trong Chẩn đoán. Quyền liệt kê và mở ứng dụng trên thiết bị còn trong giai đoạn thử nghiệm.
+- Workspace 260502 byte · SHA-256 `abaebdf859f885e36e25c9d382ca99598bc88c0abbf87350453ec583e131f8a0`. Giữ nguyên Bench 9.1 tùy chọn.
+
 ## 0.1.0~simulator11
 
 - Cài một gói CarFlex Workspace. GPS iPhone là nguồn mặc định. Công cụ thử riêng nằm trong Chẩn đoán nâng cao.

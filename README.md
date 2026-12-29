@@ -8,9 +8,9 @@ Mở liên kết trên iPhone sử dụng Dopamine RootHide, chọn trình quả
 https://phucluis1402-cyber.github.io/carflex/
 ```
 
-Làm mới nguồn **CarFlex**, tìm **CarFlex Workspace** rồi chọn **Cài đặt** hoặc **Nâng cấp**. Bản **0.1.0~simulator11** chỉ cần Workspace. Bạn có thể giữ nguyên CarFlex cũ.
+Làm mới nguồn **CarFlex**, tìm **CarFlex Workspace** rồi chọn **Cài đặt** hoặc **Nâng cấp**. Bản **0.1.0~simulator11-1** chỉ cần Workspace. Bạn có thể giữ nguyên CarFlex cũ.
 
-Khi xe đã đỗ, vào **Ứng dụng → Bật danh sách ứng dụng iPhone**. Nếu iOS cho phép, chọn Máy tính rồi **Mở trên iPhone**. Ứng dụng sẽ mở riêng. Để xem trước bố cục, chọn ứng dụng thứ nhất rồi chọn ứng dụng thứ hai. Hai ô chỉ hiển thị thông tin ứng dụng.
+Đóng hẳn Workspace trước khi cập nhật. Khi xe đã đỗ, chọn **Trang chủ → Bật danh sách ứng dụng iPhone** hoặc **Xem ứng dụng iPhone** nếu đã bật. Dòng ngay dưới nút phải ghi Workspace 11.1. Bộ đếm và Bảng màu nằm trong mục Mẫu. Nếu iOS cho phép, chọn Máy tính rồi **Mở trên iPhone**. Ứng dụng sẽ mở riêng. Để xem trước bố cục, chọn ứng dụng thứ nhất rồi chọn ứng dụng thứ hai. Hai ô chỉ hiển thị thông tin ứng dụng.
 
 Tính năng đọc danh sách và mở riêng đang thử nghiệm trên iPhone 7, iOS 15.8.5 và 15.8.8. Nếu máy không cấp quyền, danh sách có thể thiếu. Có thể tắt Runtime trong **Ứng dụng** hoặc **Trên xe → Chẩn đoán**. Chưa hỗ trợ nhúng, chia đôi hai ứng dụng đang chạy hoặc điều khiển CarPlay thật.
 
