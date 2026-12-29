@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0~simulator11
+
+- Cài một gói CarFlex Workspace. GPS iPhone là nguồn mặc định. Công cụ thử riêng nằm trong Chẩn đoán nâng cao.
+- Danh sách ứng dụng trên iPhone và yêu cầu mở riêng đang thử nghiệm. Có công tắc tắt. Bố cục hai ô chỉ để xem trước. Chưa xác minh CarPlay thật.
+- Workspace 257554 byte · SHA-256 `b201a4a25c9e5c589b6a4b4667a12376fe1ab8fa6c7cbf47bad028ce86642cac`. Giữ nguyên Bench 9.1 tùy chọn.
+
 ## 0.1.0~simulator10-1
 
 - Workspace bản dựng 10.1 có tự kiểm tra logic, danh mục USB giới hạn, trạng thái cửa sổ và đo chuỗi GPS nền. Bảng thử cần Bench 10.1 riêng. Chưa xác minh hosting ứng dụng hoặc CarPlay thật.
