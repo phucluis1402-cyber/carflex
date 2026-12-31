@@ -65,23 +65,31 @@ jobs:
           for digest, size, name in checks:
               blob = Path(name).read_bytes()
               assert len(blob) == int(size) and hashlib.sha256(blob).hexdigest() == digest
-          targets = {'local.carflex.workspace.simulator': ('CarFlexWorkspace','CarFlex Workspace')}
-          targets['local.carflex.workspace.bench'] = ('CarFlexBench','CarFlex Bench')
+          ws = 'local.carflex.workspace.simulator'
+          beta = release['Version'].startswith('0.1.0-0~runtimealpha')
+          targets = {(ws,release['Version']): ('CarFlexWorkspace','CarFlex Workspace')}
+          if beta:
+              targets[ws,'0.1.0~simulator11-2'] = ('CarFlexWorkspace','CarFlex Workspace')
+          else:
+              targets['local.carflex.workspace.bench','0.1.0~simulator9-1'] = ('CarFlexBench','CarFlex Bench')
           blobs = Path('Packages').read_bytes().strip().split(b'\n\n')
           assert len(blobs) == len(targets)
           seen = set()
           for block in blobs:
               pkg = BytesParser().parsebytes(block)
               key = pkg['Package']
-              executable, display = targets.pop(key)
+              executable, display = targets.pop((key,pkg['Version']))
               file = pkg['Filename']
               assert file in sys.argv[1:] and file not in seen
               seen.add(file)
               data = Path(file).read_bytes()
               assert len(data) == int(pkg['Size']) and hashlib.sha256(data).hexdigest() == pkg['SHA256']
               assert pkg['Architecture'] == 'iphoneos-arm64e'
-              if key == 'local.carflex.workspace.simulator':
-                  assert pkg['Version'] == release['Version']
+              if key == ws:
+                  if pkg['Version'] == '0.1.0~simulator11-2':
+                      assert pkg['SHA256'] == '6a7eb2518417b86e6b097a6d2fa2aa50c27a4107f802e41fe9c65e2481da6c4a'
+                  else:
+                      assert beta and pkg['Version'] == release['Version']
               else:
                   assert pkg['Version'] == '0.1.0~simulator9-1'
                   assert pkg['SHA256'] == '267ccc3d0e05b5b809c8c936ed4d43e77742eda823acecca1c731775e173ce95'
@@ -108,6 +116,9 @@ jobs:
               assert entries[bundle + executable] == 0o755
               assert (info['CFBundleIdentifier'],info['CFBundleExecutable'],info['CFBundleDisplayName']) == (key,executable,display)
               assert file in Path('index.html').read_text() and pkg['SHA256'] in Path('index.html').read_text()
+              if beta and pkg['Version'] == release['Version']:
+                  assert 'CFBundleURLTypes' not in info and 'LSApplicationQueriesSchemes' not in info
+                  assert entries[bundle + 'CarFlexRuntime.dylib'] == 0o755
               print('Verified', key, pkg['Version'], pkg['Size'], pkg['SHA256'])
           assert not targets
           PYTHON
