@@ -8,13 +8,16 @@ Mở liên kết trên iPhone sử dụng Dopamine RootHide, chọn trình quả
 https://phucluis1402-cyber.github.io/carflex/
 ```
 
-Làm mới nguồn **CarFlex**, tìm **CarFlex Workspace** rồi chọn **Cài đặt** hoặc **Nâng cấp**. Bản **0.1.0~simulator11-2** chỉ cần Workspace. Bạn có thể giữ nguyên CarFlex cũ.
+Làm mới nguồn **CarFlex**, tìm **CarFlex Workspace** rồi chọn **Cài đặt** hoặc **Nâng cấp**. Gói **0.1.0-0~runtimealpha1** chạy độc lập trên iPhone. Giữ nguyên CarFlex cũ và hồ sơ Workspace.
 
-Đóng hẳn Workspace trước khi cập nhật. Khi xe đã đỗ, chọn **Trang chủ → Bật danh sách ứng dụng iPhone** hoặc **Xem ứng dụng iPhone** nếu đã bật. Dòng ngay dưới nút phải ghi Workspace 11.2. Bộ đếm và Bảng màu nằm trong mục Mẫu. Chọn **Ứng dụng → Máy tính → Đã đỗ · Mở trên iPhone** để yêu cầu mở riêng. Trong mô phỏng, bạn cũng có thể chạm biểu tượng hoặc ô xem trước. Nếu máy vẫn ở Workspace, đọc thông báo hoặc dòng **Mở trên iPhone** trong **Trên xe → Chẩn đoán**. Để xem trước bố cục, chọn ứng dụng thứ nhất rồi chọn ứng dụng thứ hai. Hai ô chỉ hiển thị thông tin ứng dụng.
+1. Chỉ thử khi xe đã đỗ. Kết nối CarPlay như thường lệ.
+2. Trên iPhone, mở **Trang chủ → Kiểm tra Runtime**.
+3. Chọn **Đã đỗ · Bật danh sách và GPS**. Có thể cấp quyền vị trí khi dùng app. Xem số ứng dụng iOS xác nhận, GPS và tín hiệu xe.
+4. Chọn **Đã đỗ · Mở Máy tính trên iPhone** nếu nút khả dụng. Sau khi trở lại, xem **Báo cáo**.
 
-Tính năng đọc danh sách và mở riêng đang thử nghiệm trên iPhone 7, iOS 15.8.5 và 15.8.8. Nếu máy không cấp quyền, danh sách có thể thiếu. Có thể tắt Runtime trong **Ứng dụng** hoặc **Trên xe → Chẩn đoán**. Chưa hỗ trợ nhúng, chia đôi hai ứng dụng đang chạy hoặc điều khiển CarPlay thật.
+Workspace chỉ đọc những thông tin được hệ thống cho phép. GPS thử nghiệm dừng khi rời trang. Tín hiệu âm thanh và màn hình phụ không đủ xác nhận CarPlay. Mở ứng dụng riêng và xem trước bố cục trên điện thoại chưa hỗ trợ nhúng ứng dụng hoặc chạm trên đầu xe. Còn chờ kiểm tra iPhone 7, iOS 15.8.5 và 15.8.8.
 
-Bong bóng dùng GPS iPhone khi bạn cấp quyền. Bench 9.1 là công cụ thử riêng, không cần cài.
+Để dừng, chọn **Tắt Runtime và GPS**. Nếu cần hạ cấp, chọn **0.1.0~simulator11-2** trong Sileo. Không cần xóa ứng dụng. Trang chủ của nguồn cũng có liên kết tải bản này.
 
 - [Chỉ mục gói](https://phucluis1402-cyber.github.io/carflex/Packages) · [Thông tin nguồn](https://phucluis1402-cyber.github.io/carflex/Release)
 - [Gói phân phối và trang chủ](https://github.com/phucluis1402-cyber/carflex/tree/gh-pages) · [Kiểm tra HTTPS và SHA-256](https://github.com/phucluis1402-cyber/carflex/actions/workflows/verify.yml)

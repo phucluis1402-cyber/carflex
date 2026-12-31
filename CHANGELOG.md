@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.1.0-0~runtimealpha1
+
+- Một bản cài Workspace có kiểm tra GPS iPhone, tín hiệu xe và mở ứng dụng riêng. Quyền từ iOS còn chờ kiểm tra trên thiết bị. Không có hosting hoặc điều khiển đầu xe.
+- Bỏ công cụ nội bộ khỏi nguồn. Giữ bản Workspace 11.2 để hạ cấp.
+- Workspace Runtime Alpha 270182 byte · SHA-256 `fff8d9df78cf310f49c292bd53524d673f264456c4f5229fb9deac35fa16ea08`.
+
 ## 0.1.0~simulator11-2
 
 - Đưa tùy chọn mở riêng vào lưới iPhone và ô xem trước của ứng dụng được hỗ trợ. Tách yêu cầu mở khỏi hàng đợi tải biểu tượng.
