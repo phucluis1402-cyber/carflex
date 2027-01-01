@@ -1,5 +1,12 @@
 # CarFlex Workspace
 
+## 0.2.0-0~nativealpha1
+
+- Tự làm mới danh mục sau khi quay về, tìm nhiều từ và vuốt để lưu yêu thích.
+- Bong bóng nhận GPS iPhone khi người dùng bật trong Workspace, có đồng hồ và cài đặt nhanh.
+- Tách thông tin kết nối xe khỏi khả năng hiển thị trên xe. Giữ Runtime Alpha 0.1.0 để hạ cấp.
+- SHA-256 7bf35f2c343f3d494bd7254df773b70f17f04a287f0fedb31e15e9881b2ce091
+
 ## 0.1.0-0~runtimealpha1
 
 - Một bản cài Workspace có kiểm tra GPS iPhone, tín hiệu xe và mở ứng dụng riêng. Quyền từ iOS còn chờ kiểm tra trên thiết bị. Không có hosting hoặc điều khiển đầu xe.

@@ -8,16 +8,14 @@ Mở liên kết trên iPhone sử dụng Dopamine RootHide, chọn trình quả
 https://phucluis1402-cyber.github.io/carflex/
 ```
 
-Làm mới nguồn **CarFlex**, tìm **CarFlex Workspace** rồi chọn **Cài đặt** hoặc **Nâng cấp**. Gói **0.1.0-0~runtimealpha1** chạy độc lập trên iPhone. Giữ nguyên CarFlex cũ và hồ sơ Workspace.
+Làm mới nguồn **CarFlex**, chọn **CarFlex Workspace → Nâng cấp**. Phiên bản **0.2.0-0~nativealpha1** giữ nguyên hồ sơ Workspace và ứng dụng CarFlex cũ.
 
-1. Chỉ thử khi xe đã đỗ. Kết nối CarPlay như thường lệ.
-2. Trên iPhone, mở **Trang chủ → Kiểm tra Runtime**.
-3. Chọn **Đã đỗ · Bật danh sách và GPS**. Có thể cấp quyền vị trí khi dùng app. Xem số ứng dụng iOS xác nhận, GPS và tín hiệu xe.
-4. Chọn **Đã đỗ · Mở Máy tính trên iPhone** nếu nút khả dụng. Sau khi trở lại, xem **Báo cáo**.
+1. Chỉ thử khi xe đỗ an toàn. Vào **Ứng dụng**, chọn **Bật danh sách ứng dụng iPhone** nếu Runtime đang tắt.
+2. Tìm Máy tính và vuốt sang trái để thêm yêu thích. Chỉ các ứng dụng được iOS xác nhận và được hỗ trợ mới có tùy chọn mở riêng.
+3. Quay về Workspace để tải lại danh mục. Chạm bong bóng để bật GPS iPhone. Phiên này dừng khi xuống nền hoặc sau 30 phút. Kéo bóng để đổi vị trí.
+4. Vào **Trên xe** để xem tín hiệu xe mà iOS cho phép đọc. Nếu không có tín hiệu trong ứng dụng, hãy kiểm tra kết nối trực tiếp trên đầu xe.
 
-Workspace chỉ đọc những thông tin được hệ thống cho phép. GPS thử nghiệm dừng khi rời trang. Tín hiệu âm thanh và màn hình phụ không đủ xác nhận CarPlay. Mở ứng dụng riêng và xem trước bố cục trên điện thoại chưa hỗ trợ nhúng ứng dụng hoặc chạm trên đầu xe. Còn chờ kiểm tra iPhone 7, iOS 15.8.5 và 15.8.8.
-
-Để dừng, chọn **Tắt Runtime và GPS**. Nếu cần hạ cấp, chọn **0.1.0~simulator11-2** trong Sileo. Không cần xóa ứng dụng. Trang chủ của nguồn cũng có liên kết tải bản này.
+Bản Alpha chưa hỗ trợ nhúng ứng dụng, chia đôi hai ứng dụng thật hoặc tương tác trên đầu xe. Chưa xác minh bản này trên iPhone 7. Để dừng, vào **Trang chủ → Kiểm tra Runtime → Tắt Runtime và GPS**. Có thể chọn lại **0.1.0-0~runtimealpha1** trong Sileo để hạ cấp mà không xóa Workspace.
 
 - [Chỉ mục gói](https://phucluis1402-cyber.github.io/carflex/Packages) · [Thông tin nguồn](https://phucluis1402-cyber.github.io/carflex/Release)
 - [Gói phân phối và trang chủ](https://github.com/phucluis1402-cyber/carflex/tree/gh-pages) · [Kiểm tra HTTPS và SHA-256](https://github.com/phucluis1402-cyber/carflex/actions/workflows/verify.yml)
