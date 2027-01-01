@@ -66,11 +66,12 @@ jobs:
               blob = Path(name).read_bytes()
               assert len(blob) == int(size) and hashlib.sha256(blob).hexdigest() == digest
           ws = 'local.carflex.workspace.simulator'
-          native = release['Version'] == '0.2.0-0~nativealpha1'
+          latest = release['Version'] == '0.2.0-0~nativealpha2'
+          native = latest or release['Version'] == '0.2.0-0~nativealpha1'
           beta = native or release['Version'].startswith('0.1.0-0~runtimealpha')
           targets = {(ws,release['Version']): ('CarFlexWorkspace','CarFlex Workspace')}
           if beta:
-              fallback = '0.1.0-0~runtimealpha1' if native else '0.1.0~simulator11-2'
+              fallback = '0.2.0-0~nativealpha1' if latest else '0.1.0-0~runtimealpha1' if native else '0.1.0~simulator11-2'
               targets[ws,fallback] = ('CarFlexWorkspace','CarFlex Workspace')
           else:
               targets['local.carflex.workspace.bench','0.1.0~simulator9-1'] = ('CarFlexBench','CarFlex Bench')
@@ -88,7 +89,9 @@ jobs:
               assert len(data) == int(pkg['Size']) and hashlib.sha256(data).hexdigest() == pkg['SHA256']
               assert pkg['Architecture'] == 'iphoneos-arm64e'
               if key == ws:
-                  if native and pkg['Version'] == release['Version']:
+                  if latest and pkg['Version'] == release['Version']:
+                      assert pkg['SHA256'] == '8f4c66c91ac306c89a4be78ce636371cf386fd7a16348633074768229747ae48'
+                  elif pkg['Version'] == '0.2.0-0~nativealpha1':
                       assert pkg['SHA256'] == '7bf35f2c343f3d494bd7254df773b70f17f04a287f0fedb31e15e9881b2ce091'
                   elif pkg['Version'] == '0.1.0-0~runtimealpha1':
                       assert pkg['SHA256'] == 'fff8d9df78cf310f49c292bd53524d673f264456c4f5229fb9deac35fa16ea08'
@@ -125,6 +128,9 @@ jobs:
               if beta and pkg['Version'] == release['Version']:
                   assert 'CFBundleURLTypes' not in info and 'LSApplicationQueriesSchemes' not in info
                   assert entries[bundle + 'CarFlexRuntime.dylib'] == 0o755
+                  if latest:
+                      assert entries[bundle + 'ThirdPartyNotices.txt'] == 0o644
+                      assert info['CFBundleVersion'] == '200.2'
               print('Verified', key, pkg['Version'], pkg['Size'], pkg['SHA256'])
           assert not targets
           PYTHON
