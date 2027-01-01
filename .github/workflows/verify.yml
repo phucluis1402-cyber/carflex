@@ -66,10 +66,12 @@ jobs:
               blob = Path(name).read_bytes()
               assert len(blob) == int(size) and hashlib.sha256(blob).hexdigest() == digest
           ws = 'local.carflex.workspace.simulator'
-          beta = release['Version'].startswith('0.1.0-0~runtimealpha')
+          native = release['Version'] == '0.2.0-0~nativealpha1'
+          beta = native or release['Version'].startswith('0.1.0-0~runtimealpha')
           targets = {(ws,release['Version']): ('CarFlexWorkspace','CarFlex Workspace')}
           if beta:
-              targets[ws,'0.1.0~simulator11-2'] = ('CarFlexWorkspace','CarFlex Workspace')
+              fallback = '0.1.0-0~runtimealpha1' if native else '0.1.0~simulator11-2'
+              targets[ws,fallback] = ('CarFlexWorkspace','CarFlex Workspace')
           else:
               targets['local.carflex.workspace.bench','0.1.0~simulator9-1'] = ('CarFlexBench','CarFlex Bench')
           blobs = Path('Packages').read_bytes().strip().split(b'\n\n')
@@ -86,7 +88,11 @@ jobs:
               assert len(data) == int(pkg['Size']) and hashlib.sha256(data).hexdigest() == pkg['SHA256']
               assert pkg['Architecture'] == 'iphoneos-arm64e'
               if key == ws:
-                  if pkg['Version'] == '0.1.0~simulator11-2':
+                  if native and pkg['Version'] == release['Version']:
+                      assert pkg['SHA256'] == '7bf35f2c343f3d494bd7254df773b70f17f04a287f0fedb31e15e9881b2ce091'
+                  elif pkg['Version'] == '0.1.0-0~runtimealpha1':
+                      assert pkg['SHA256'] == 'fff8d9df78cf310f49c292bd53524d673f264456c4f5229fb9deac35fa16ea08'
+                  elif pkg['Version'] == '0.1.0~simulator11-2':
                       assert pkg['SHA256'] == '6a7eb2518417b86e6b097a6d2fa2aa50c27a4107f802e41fe9c65e2481da6c4a'
                   else:
                       assert beta and pkg['Version'] == release['Version']
