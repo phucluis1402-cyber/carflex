@@ -1,5 +1,13 @@
 # CarFlex Workspace
 
+## 0.2.0-0~nativealpha2
+
+- Mở riêng ứng dụng được hỗ trợ khi đã đỗ, ghim từng xe và chỉnh khung xem trước cho mỗi ứng dụng.
+- Lưu cặp ứng dụng, hướng chia, tỷ lệ và ô đang chọn. Giữ phiên cũ nếu một ứng dụng không còn khả dụng.
+- Bổ sung cài đặt nhanh, pin, ngày và quản lý độ sáng theo phiên GPS tiền cảnh. Kiểm tra và khôi phục Runtime có xác nhận.
+- Chưa nhúng scene ngoài, chưa điều khiển đầu xe hoặc nhận dữ liệu tốc độ bên thứ ba. Giữ Alpha 1 để hạ cấp.
+- SHA-256 8f4c66c91ac306c89a4be78ce636371cf386fd7a16348633074768229747ae48
+
 ## 0.2.0-0~nativealpha1
 
 - Tự làm mới danh mục sau khi quay về, tìm nhiều từ và vuốt để lưu yêu thích.
