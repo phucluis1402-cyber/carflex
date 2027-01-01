@@ -1,5 +1,12 @@
 # CarFlex Workspace
 
+## 0.2.0-0~nativealpha3
+
+- Tích hợp Runtime vào tệp chạy của Workspace để bỏ bước nạp thư viện riêng từng gây lỗi trên iPhone.
+- Giữ nguyên cấu hình. Không cần Bench. Chỉ bật đọc danh mục khi người dùng đồng ý.
+- Phân biệt phản hồi của Runtime với quyền đọc danh sách trên iOS. Cần kiểm tra thực tế trên thiết bị.
+- SHA-256 1dfb95653c22e116384d4440e662054089400d4f5db3cc7c5dc48067a3b1958d
+
 ## 0.2.0-0~nativealpha2
 
 - Mở riêng ứng dụng được hỗ trợ khi đã đỗ, ghim từng xe và chỉnh khung xem trước cho mỗi ứng dụng.
