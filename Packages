@@ -1,5 +1,22 @@
 Package: local.carflex.workspace.simulator
 Name: CarFlex Workspace
+Version: 0.2.0-0~nativealpha2
+Architecture: iphoneos-arm64e
+Maintainer: CarFlex Workspace
+Author: CarFlex Workspace
+Section: Utilities
+Depends: firmware (>= 15.0), uikittools
+Installed-Size: 924
+Description: Native Engine Alpha 2. Pin apps and layouts per vehicle, open supported apps separately and use foreground iPhone GPS. No live hosting or CarPlay presentation.
+Filename: debs/local.carflex.workspace.simulator_0.2.0-0~nativealpha2_iphoneos-arm64e.deb
+Size: 297190
+MD5sum: 12c319819eddb816e9e7c18021058563
+SHA1: b3787b2f3daf46fe403651c9270178c7709770fb
+SHA256: 8f4c66c91ac306c89a4be78ce636371cf386fd7a16348633074768229747ae48
+SHA512: 8a89743c83b48cdca5997a1e9404d337badff6ce2a985463a5f5e8c582240e1eca314bf8e17c616e64f629944ccd53423f9a86cd708198fd952f9a66b5f67d76
+
+Package: local.carflex.workspace.simulator
+Name: CarFlex Workspace
 Version: 0.2.0-0~nativealpha1
 Architecture: iphoneos-arm64e
 Maintainer: CarFlex Workspace
@@ -14,21 +31,4 @@ MD5sum: f21a91f40f43da0e24d9f98eb8cf9e51
 SHA1: aab5d35de94b6b8c2c7180005a4458d92238f4bf
 SHA256: 7bf35f2c343f3d494bd7254df773b70f17f04a287f0fedb31e15e9881b2ce091
 SHA512: cdb867a2804bdbccd9b41c1a17fcf05a5d4f14d4acfde9c78f61c7fc9b3399e7bff5c092a91f5c85b946b138191c5b7d51fa9eb58baa18ded7f477ac5b44d563
-
-Package: local.carflex.workspace.simulator
-Name: CarFlex Workspace
-Version: 0.1.0-0~runtimealpha1
-Architecture: iphoneos-arm64e
-Maintainer: CarFlex Workspace
-Author: CarFlex Workspace
-Section: Utilities
-Depends: firmware (>= 15.0), uikittools
-Installed-Size: 836
-Description: Runtime Alpha 0.1.0. iPhone app discovery, separate launch, GPS and vehicle signal checks. Layout preview only.
-Filename: debs/local.carflex.workspace.simulator_0.1.0-0~runtimealpha1_iphoneos-arm64e.deb
-Size: 270182
-MD5sum: d01139af865fbf50bc7841e24f55f20b
-SHA1: c2262ea32f6413c1bfb492fe52b843202489752f
-SHA256: fff8d9df78cf310f49c292bd53524d673f264456c4f5229fb9deac35fa16ea08
-SHA512: 940cb859a3cbbb953bf8c6aaf50649a23bb9f38bb8e5fec734d8df9ab8cb3c6b7ceb5d1773f9b38daee3dd20febbae53820ec6232b2b39f087a409dc9324ba5c
 
