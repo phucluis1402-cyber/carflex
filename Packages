@@ -1,5 +1,22 @@
 Package: local.carflex.workspace.simulator
 Name: CarFlex Workspace
+Version: 0.2.0-0~nativealpha3
+Architecture: iphoneos-arm64e
+Maintainer: CarFlex Workspace
+Author: CarFlex Workspace
+Section: Utilities
+Depends: firmware (>= 15.0), uikittools
+Installed-Size: 868
+Description: Native Engine Alpha 3. Integrated Runtime for the iPhone catalog and standalone launch of supported apps. No live hosting or CarPlay presentation.
+Filename: debs/local.carflex.workspace.simulator_0.2.0-0~nativealpha3_iphoneos-arm64e.deb
+Size: 294896
+MD5sum: de94ab74a83ce74f21472546135a2772
+SHA1: 381f2d3fa708f5b071a9c729dc95e1d81fbd7a4b
+SHA256: 1dfb95653c22e116384d4440e662054089400d4f5db3cc7c5dc48067a3b1958d
+SHA512: 51d5dab56a71d1a8cf50a1509a181a8f52e55bb189ca72b80d04ce54e6c2494f4f90364a3752dd6eb2a65bee8287e5b72d71e9eb0dcac3dbc4649fdcf2974bce
+
+Package: local.carflex.workspace.simulator
+Name: CarFlex Workspace
 Version: 0.2.0-0~nativealpha2
 Architecture: iphoneos-arm64e
 Maintainer: CarFlex Workspace
@@ -14,21 +31,4 @@ MD5sum: 12c319819eddb816e9e7c18021058563
 SHA1: b3787b2f3daf46fe403651c9270178c7709770fb
 SHA256: 8f4c66c91ac306c89a4be78ce636371cf386fd7a16348633074768229747ae48
 SHA512: 8a89743c83b48cdca5997a1e9404d337badff6ce2a985463a5f5e8c582240e1eca314bf8e17c616e64f629944ccd53423f9a86cd708198fd952f9a66b5f67d76
-
-Package: local.carflex.workspace.simulator
-Name: CarFlex Workspace
-Version: 0.2.0-0~nativealpha1
-Architecture: iphoneos-arm64e
-Maintainer: CarFlex Workspace
-Author: CarFlex Workspace
-Section: Utilities
-Depends: firmware (>= 15.0), uikittools
-Installed-Size: 868
-Description: Native Engine Alpha 0.2.0. Refresh installed apps, open supported apps separately and use foreground iPhone GPS. No live hosting or CarPlay presentation.
-Filename: debs/local.carflex.workspace.simulator_0.2.0-0~nativealpha1_iphoneos-arm64e.deb
-Size: 279232
-MD5sum: f21a91f40f43da0e24d9f98eb8cf9e51
-SHA1: aab5d35de94b6b8c2c7180005a4458d92238f4bf
-SHA256: 7bf35f2c343f3d494bd7254df773b70f17f04a287f0fedb31e15e9881b2ce091
-SHA512: cdb867a2804bdbccd9b41c1a17fcf05a5d4f14d4acfde9c78f61c7fc9b3399e7bff5c092a91f5c85b946b138191c5b7d51fa9eb58baa18ded7f477ac5b44d563
 
