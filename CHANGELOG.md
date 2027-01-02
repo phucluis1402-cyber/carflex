@@ -1,5 +1,11 @@
 # CarFlex Workspace
 
+## 0.2.0-0~nativealpha4
+
+- Sửa việc xác nhận lại ứng dụng khi bấm mở từ danh sách hoặc ô xem trước. Dùng danh sách mới từ iOS và kiểm tra phiên trước khi mở.
+- Mở Bản đồ Apple riêng bằng MapKit. Chưa xác minh trên iPhone hoặc đầu xe. Không cần cài ứng dụng phụ.
+- SHA-256 50752d7f6ccd9babf0188149d3fd5e496736e17f29bebd146c96176dd641fdd8
+
 ## 0.2.0-0~nativealpha3
 
 - Tích hợp Runtime vào tệp chạy của Workspace để bỏ bước nạp thư viện riêng từng gây lỗi trên iPhone.
