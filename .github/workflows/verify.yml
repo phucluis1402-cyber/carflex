@@ -66,13 +66,14 @@ jobs:
               blob = Path(name).read_bytes()
               assert len(blob) == int(size) and hashlib.sha256(blob).hexdigest() == digest
           ws = 'local.carflex.workspace.simulator'
-          integrated = release['Version'] == '0.2.0-0~nativealpha3'
+          fresh = release['Version'] == '0.2.0-0~nativealpha4'
+          integrated = fresh or release['Version'] == '0.2.0-0~nativealpha3'
           latest = integrated or release['Version'] == '0.2.0-0~nativealpha2'
           native = latest or release['Version'] == '0.2.0-0~nativealpha1'
           beta = native or release['Version'].startswith('0.1.0-0~runtimealpha')
           targets = {(ws,release['Version']): ('CarFlexWorkspace','CarFlex Workspace')}
           if beta:
-              fallback = '0.2.0-0~nativealpha2' if integrated else '0.2.0-0~nativealpha1' if latest else '0.1.0-0~runtimealpha1' if native else '0.1.0~simulator11-2'
+              fallback = '0.2.0-0~nativealpha3' if fresh else '0.2.0-0~nativealpha2' if integrated else '0.2.0-0~nativealpha1' if latest else '0.1.0-0~runtimealpha1' if native else '0.1.0~simulator11-2'
               targets[ws,fallback] = ('CarFlexWorkspace','CarFlex Workspace')
           else:
               targets['local.carflex.workspace.bench','0.1.0~simulator9-1'] = ('CarFlexBench','CarFlex Bench')
@@ -90,7 +91,9 @@ jobs:
               assert len(data) == int(pkg['Size']) and hashlib.sha256(data).hexdigest() == pkg['SHA256']
               assert pkg['Architecture'] == 'iphoneos-arm64e'
               if key == ws:
-                  if integrated and pkg['Version'] == release['Version']:
+                  if fresh and pkg['Version'] == release['Version']:
+                      assert pkg['SHA256'] == '50752d7f6ccd9babf0188149d3fd5e496736e17f29bebd146c96176dd641fdd8'
+                  elif pkg['Version'] == '0.2.0-0~nativealpha3':
                       assert pkg['SHA256'] == '1dfb95653c22e116384d4440e662054089400d4f5db3cc7c5dc48067a3b1958d'
                   elif pkg['Version'] == '0.2.0-0~nativealpha2':
                       assert pkg['SHA256'] == '8f4c66c91ac306c89a4be78ce636371cf386fd7a16348633074768229747ae48'
@@ -137,7 +140,7 @@ jobs:
                       assert entries[bundle + 'CarFlexRuntime.dylib'] == 0o755
                   if latest:
                       assert entries[bundle + 'ThirdPartyNotices.txt'] == 0o644
-                      assert info['CFBundleVersion'] == ('200.3' if integrated else '200.2')
+                      assert info['CFBundleVersion'] == ('200.4' if fresh else '200.3' if integrated else '200.2')
               print('Verified', key, pkg['Version'], pkg['Size'], pkg['SHA256'])
           assert not targets
           PYTHON
